@@ -1,0 +1,38 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Local configs & credentials
+config/config.yaml
+.env
+*.json.key
+
+# Data, rasters, logs, and generated outputs (keep out of git; archive on Zenodo/OSF)
+data/
+outputs/
+01_Logs/
+02_Tables_CSV/
+03_Rasters/
+04_Figures/
+04_Manuscript_Figures/
+*.tif
+*.tiff
+*.nc
+*.nc.gz
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.zip

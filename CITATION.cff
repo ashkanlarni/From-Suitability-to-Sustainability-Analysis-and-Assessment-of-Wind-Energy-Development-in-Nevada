@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Nevada CMIP6 80-m Wind-Speed Validation, Bias Correction, and Future Suitability Pipeline"
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Nazaripour
+    given-names: Morteza
+license: MIT
+keywords:
+  - wind energy
+  - NEX-GDDP-CMIP6
+  - HadISD
+  - Weibull quantile mapping
+  - climate change projections
+  - wind-farm suitability
+  - Nevada
+version: 1.0.0
+date-released: "2026-11-30"

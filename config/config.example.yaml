@@ -1,0 +1,62 @@
+# Copy this file to `config/config.yaml` and adjust paths for your local machine or cloud mount.
+# Environment variables `NEVADA_WIND_PROJECT_DIR`, `NEVADA_WIND_SUITABILITY_DIR`, and `GEE_PROJECT_ID`
+# override values set here.
+
+paths:
+  # Root project directory containing 01_Logs/, 02_Tables_CSV/, 03_Rasters/, 04_Figures/
+  project_dir: "./data/nevada_cmip6_project"
+  # Directory holding baseline GIS suitability rasters (can be identical to project_dir)
+  suitability_dir: "./data/baseline_suitability"
+  # Specific baseline raster filenames (searched inside suitability_dir and project_dir)
+  current_suitability_wind_tif: "Nevada_Current_WindSpeed_Aligned_to_SuitabilityGrid.tif"
+  current_full_wind_tif: "Wind speed.tif"
+  current_wind_class_tif: "Nevada_Current_80m_WindSpeed_Class_FINAL.tif"
+  current_suitability_value_tif: "extract suitability vlue .tif"
+  nevada_boundary_shp: "tl_2025_us_state.shp"
+
+earth_engine:
+  # Set your Google Cloud / Earth Engine project ID (or export GEE_PROJECT_ID)
+  project_id: "your-gee-project-id"
+  nex_collection: "NASA/GDDP-CMIP6"
+  era5_collection: "ECMWF/ERA5/HOURLY"
+
+study:
+  # Historical station evaluation & Weibull calibration/validation split
+  eval_start_date: "1980-01-01"
+  eval_end_date: "2014-12-31"
+  calibration_start_year: 1980
+  calibration_end_year: 1999
+  validation_start_year: 2000
+  validation_end_year: 2014
+
+  # Statewide CMIP6 delta-change historical baseline & future horizons
+  nex_hist_start_date: "1950-01-01"
+  nex_hist_end_date: "2014-12-31"
+  future_periods:
+    "2020_2039": ["2020-01-01", "2039-12-31"]
+    "2050_2069": ["2050-01-01", "2069-12-31"]
+  scenarios: ["ssp245", "ssp585"]
+  models: ["CanESM5", "GFDL-ESM4", "BCC-CSM2-MR"]
+
+  # Quality control & physical parameters
+  hadisd_version: "3.4.3.2025f"
+  min_subdaily_obs_per_day: 8
+  reference_height_m: 10.0
+  target_height_m: 80.0
+
+  # Independent holdout station exclusions:
+  # - Final manuscript setting (8 stations): excludes Battle Mountain + Ely Airport
+  # - Legacy Step 3.4I-D-B setting (9 stations): excludes Battle Mountain only
+  holdout_excluded_station_ids:
+    - "725835-24119"  # Battle Mountain Airport (only 20 valid days in 2000-2014)
+    - "724860-23154"  # Ely Airport / Yelland Field (complex high-valley terrain outlier)
+
+  # Weibull quantile mapping mode:
+  # - "cdf_clip": matches original scripts (`F = clip(1 - exp(-(w/c)^k), eps, 1 - eps)`)
+  # - "exact": algebraically simplified `c_obs * (w / c_mod)**(k_mod / k_obs)` (avoids float64 tail saturation)
+  weibull_mapping_mode: "cdf_clip"
+  weibull_cdf_eps: 1.0e-10
+
+  # Suitability parameters
+  wind_suitability_weight: 51.0
+  wind_restriction_threshold_m_s: 5.0
