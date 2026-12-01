@@ -2,6 +2,8 @@
 
 Reproducible Python package and command-line workflow for evaluating CMIP6 near-surface wind simulations against synoptic weather stations in Nevada, extrapolating winds to **80 m turbine hub height**, applying **monthly Weibull quantile mapping**, and projecting **statewide future 80 m wind speeds and wind-farm suitability** under `SSP2-4.5` and `SSP5-8.5` (`2020–2039` and `2050–2069`).
 
+This is the public code repository for the research paper *From Suitability to Sustainability: Geospatial Analysis, Climate Sensitivity, Techno-Economic Analysis, and Life Cycle Assessment of Wind Energy Development in Nevada, United States* by Nazaripour et al.
+
 ---
 
 ## Scientific Overview
