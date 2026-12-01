@@ -8,24 +8,29 @@ __pycache__/
 dist/
 build/
 
-# Jupyter / IDE
+# Virtual environments / Jupyter / IDE
+.venv/
+venv/
 .ipynb_checkpoints/
 .vscode/
 .idea/
 
 # Local configs & credentials
 config/config.yaml
+cmip6_wind_projections/config/config.yaml
 .env
 *.json.key
 
-# Data, rasters, logs, and generated outputs (keep out of git; archive on Zenodo/OSF)
-data/
+# Generated outputs, logs, and heavy geospatial rasters
 outputs/
+cmip6_wind_projections/data/
 01_Logs/
 02_Tables_CSV/
 03_Rasters/
 04_Figures/
 04_Manuscript_Figures/
+SHAP_Figures/
+WIND_FARM_SHAP_RESULTS.xlsx
 *.tif
 *.tiff
 *.nc
@@ -36,3 +41,7 @@ outputs/
 *.prj
 *.cpg
 *.zip
+
+# Explicitly track bundled lightweight SHAP input workbook
+!shap_sensitivity/data/
+!shap_sensitivity/data/WIND_FARM_SHAP_INPUT_DATA.xlsx

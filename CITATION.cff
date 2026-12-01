@@ -1,18 +1,20 @@
 cff-version: 1.2.0
-title: "Nevada CMIP6 80-m Wind-Speed Validation, Bias Correction, and Future Suitability Pipeline"
-message: "If you use this software in your research, please cite it using the metadata below."
+title: "From Suitability to Sustainability: Geospatial Analysis, Climate Sensitivity, Techno-Economic Analysis, and Life Cycle Assessment of Wind Energy Development in Nevada, United States"
+message: "If you use this software or workflow in your research, please cite it using the metadata below."
 type: software
 authors:
   - family-names: Nazaripour
     given-names: Morteza
+url: "https://github.com/ashkanlarni/From-Suitability-to-Sustainability-Analysis-and-Assessment-of-Wind-Energy-Development-in-Nevada"
 license: MIT
 keywords:
   - wind energy
+  - GIS suitability
+  - SHAP sensitivity analysis
+  - Random Forest
   - NEX-GDDP-CMIP6
   - HadISD
   - Weibull quantile mapping
-  - climate change projections
-  - wind-farm suitability
   - Nevada
 version: 1.0.0
 date-released: "2026-11-30"
